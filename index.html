@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Agenda Executiva | Atividades Corporativas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #e9eef3 0%, #dce2ea 100%);
+            padding: 30px 20px;
+            min-height: 100vh;
+        }
+
+        /* Container empresarial com card sutil */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.03);
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        /* Header corporativo */
+        .header {
+            background: #0a2b44;
+            padding: 28px 32px;
+            border-bottom: 3px solid #2c7da0;
+        }
+
+        h1 {
+            font-size: 1.9rem;
+            font-weight: 600;
+            color: white;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        h1::before {
+            content: "📋";
+            font-size: 2rem;
+            font-weight: normal;
+        }
+
+        .sub {
+            color: #bfdaf5;
+            margin-top: 8px;
+            font-size: 0.9rem;
+            font-weight: 400;
+        }
+
+        /* conteúdo interno */
+        .content-pad {
+            padding: 28px 32px;
+        }
+
+        /* Formulário estilo moderno */
+        .form {
+            display: grid;
+            grid-template-columns: 1fr 0.5fr 0.6fr auto;
+            gap: 16px;
+            margin-bottom: 32px;
+            background: #f8fafd;
+            padding: 20px 24px;
+            border-radius: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            border: 1px solid #e2edf7;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .input-group label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #2c5a7a;
+        }
+
+        input {
+            padding: 12px 14px;
+            border-radius: 14px;
+            border: 1px solid #cad6e3;
+            background: white;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #2c7da0;
+            box-shadow: 0 0 0 3px rgba(44, 125, 160, 0.2);
+        }
+
+        button {
+            padding: 12px 20px;
+            border-radius: 40px;
+            border: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+            background: #1f6392;
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        button i { font-style: normal; font-weight: bold; }
+
+        .btn-primary {
+            background: #0f4c5f;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .btn-primary:hover {
+            background: #0a3a48;
+            transform: translateY(-1px);
+            box-shadow: 0 8px 18px rgba(15, 76, 95, 0.2);
+        }
+
+        /* Cards de atividades (visual corporativo) */
+        .atividade {
+            background: #ffffff;
+            border-radius: 20px;
+            margin-bottom: 16px;
+            border: 1px solid #e6edf4;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.02);
+            transition: all 0.2s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 24px;
+            gap: 16px;
+            backdrop-filter: blur(0px);
+        }
+
+        .atividade:hover {
+            border-color: #cbdde9;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
+            background: #fefefe;
+        }
+
+        .atividade-info {
+            flex: 1;
+        }
+
+        .atividade-info h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1f2f3e;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .badge-hora {
+            background: #eef2fa;
+            font-size: 0.7rem;
+            font-weight: 500;
+            padding: 4px 12px;
+            border-radius: 40px;
+            color: #1f6392;
+        }
+
+        .meta-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-top: 6px;
+            font-size: 0.8rem;
+            color: #4c6a7e;
+        }
+
+        .recorrente {
+            background: #e9f3e6;
+            color: #2b6e3c;
+            border-radius: 20px;
+            padding: 2px 10px;
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+
+        .acoes {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .btn-concluir {
+            background: #2c7a47;
+            box-shadow: none;
+            padding: 8px 18px;
+            font-size: 0.8rem;
+        }
+
+        .btn-concluir:hover {
+            background: #1e5f36;
+        }
+
+        .btn-excluir {
+            background: #ab3c3c;
+            padding: 8px 18px;
+            font-size: 0.8rem;
+        }
+
+        .btn-excluir:hover {
+            background: #8a2e2e;
+        }
+
+        .concluida {
+            opacity: 0.65;
+            background: #f8fafc;
+            border-left: 5px solid #2c7a47;
+        }
+
+        .concluida h3 {
+            text-decoration: line-through;
+            color: #6f8faa;
+        }
+
+        /* Empty state elegante */
+        .empty-message {
+            text-align: center;
+            padding: 48px 20px;
+            background: #fafcfd;
+            border-radius: 32px;
+            color: #5f7f9a;
+            font-weight: 500;
+            border: 1px dashed #c5d9e8;
+        }
+
+        /* rodapé e notificações */
+        .toast-notify {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #1e2f3c;
+            backdrop-filter: blur(12px);
+            color: white;
+            padding: 14px 22px;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 5px solid #4caf7f;
+            transition: 0.2s;
+            pointer-events: none;
+            font-family: monospace;
+        }
+
+        @media (max-width: 780px) {
+            .form {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            .content-pad {
+                padding: 20px;
+            }
+            .atividade {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .acoes {
+                width: 100%;
+                margin-top: 8px;
+            }
+            .acoes button {
+                flex: 1;
+            }
+            .header {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>Agenda Executiva</h1>
+        <div class="sub">Planejamento estratégico · Lembretes inteligentes mensais</div>
+    </div>
+    <div class="content-pad">
+        <div class="form">
+            <div class="input-group">
+                <label>📌 ATIVIDADE</label>
+                <input type="text" id="atividade" placeholder="Ex: Reunião com diretoria, Follow-up cliente..." />
+            </div>
+            <div class="input-group">
+                <label>⏰ HORÁRIO</label>
+                <input type="time" id="hora" />
+            </div>
+            <div class="input-group">
+                <label>📅 DATA BASE (recorrência mensal)</label>
+                <input type="date" id="data" />
+            </div>
+            <button class="btn-primary" onclick="adicionarAtividade()">➕ Adicionar Atividade</button>
+        </div>
+
+        <div id="lista"></div>
+    </div>
+</div>
+
+<script>
+    // ---------- MODELO DE DADOS ----------
+    let atividades = JSON.parse(localStorage.getItem('atividades_corp')) || [];
+
+    // Helper: salvar no storage
+    function salvarStorage() {
+        localStorage.setItem('atividades_corp', JSON.stringify(atividades));
+    }
+
+    // Notificação estilo toast (visual empresarial, não intrusiva)
+    function showToast(mensagem, tipo = 'info') {
+        // Remove toast existente para não acumular
+        const oldToast = document.querySelector('.toast-notify');
+        if(oldToast) oldToast.remove();
+
+        const toast = document.createElement('div');
+        toast.className = 'toast-notify';
+        const icone = tipo === 'lembrete' ? '🔔' : (tipo === 'sucesso' ? '✅' : 'ℹ️');
+        toast.innerHTML = `${icone} ${mensagem}`;
+        document.body.appendChild(toast);
+        setTimeout(() => {
+            if(toast && toast.parentNode) toast.remove();
+        }, 3800);
+    }
+
+    // Notificação nativa com fallback + log elegante
+    function exibirNotificacaoNativa(titulo, corpo) {
+        if (Notification.permission === 'granted') {
+            new Notification(titulo, { body: corpo, icon: 'https://cdn-icons-png.flaticon.com/512/190/190411.png' });
+            showToast(`📬 ${titulo}: ${corpo}`, 'lembrete');
+        } else if (Notification.permission !== 'denied') {
+            Notification.requestPermission().then(perm => {
+                if (perm === 'granted') {
+                    new Notification(titulo, { body: corpo });
+                    showToast(`🔔 ${titulo}: ${corpo}`, 'lembrete');
+                } else {
+                    showToast(`⏰ Lembrete: ${corpo}`, 'lembrete');
+                }
+            });
+        } else {
+            showToast(`⚠️ Lembrete importante: ${corpo}`, 'lembrete');
+        }
+    }
+
+    // Verifica se a atividade deve ser considerada "ativa hoje" baseado no dia do mês (recorrência mensal)
+    function atividadeValeHoje(dataOriginalISO) {
+        if (!dataOriginalISO) return false;
+        const hoje = new Date();
+        const dataBase = new Date(dataOriginalISO + 'T12:00:00');
+        // Compara DIA e MÊS? Na verdade a regra de negócio: Repete todo mês no mesmo dia (dia do mês)
+        // Então ignoramos mês e ano, apenas dia e o mês atual deve ser compatível? Ex: atividade dia 31 só aparece em meses com 31 dias.
+        const diaBase = dataBase.getDate();
+        const hojeDia = hoje.getDate();
+        // para evitar problemas com dias 31 em fevereiro: se diaBase > dias do mês atual, não exibe.
+        const ultimoDiaMesAtual = new Date(hoje.getFullYear(), hoje.getMonth() + 1, 0).getDate();
+        if (diaBase > ultimoDiaMesAtual) return false;
+        return diaBase === hojeDia;
+    }
+
+    // Verifica lembretes a cada minuto (empresarial com cooldown para não spam)
+    let ultimosLembretesIds = new Set(); // evitar multiplos disparos no mesmo minuto para mesma atividade
+    function verificarLembretes() {
+        const agora = new Date();
+        const horaAtual = agora.toTimeString().slice(0,5); // HH:MM
+        
+        atividades.forEach(atv => {
+            // Atividade não concluída, vale hoje (recorrência mensal) e o horário atual bate com o horário da atividade
+            if (!atv.concluida && atividadeValeHoje(atv.data) && atv.hora === horaAtual) {
+                const chaveUnica = `${atv.id}_${agora.toDateString()}_${horaAtual}`;
+                if (!ultimosLembretesIds.has(chaveUnica)) {
+                    ultimosLembretesIds.add(chaveUnica);
+                    // Notificação visual + toast
+                    exibirNotificacaoNativa('📅 Lembrete Corporativo', `"${atv.texto}" - ${atv.hora}`);
+                    
+                    // Também ativar lembretes repetidos a cada 10 minutos (máx 5 repetições) até concluir
+                    let repeticoesFeitas = 0;
+                    const maxRepeticoes = 5;
+                    const intervaloRef = setInterval(() => {
+                        // Revalida se a atividade ainda está pendente e se ainda vale hoje (dentro do mesmo dia)
+                        const atividadeAtualizada = atividades.find(a => a.id === atv.id);
+                        if (!atividadeAtualizada || atividadeAtualizada.concluida || repeticoesFeitas >= maxRepeticoes) {
+                            clearInterval(intervaloRef);
+                            return;
+                        }
+                        // Verifica se ainda é o mesmo dia e a atividade continua pendente
+                        const aindaHoje = atividadeValeHoje(atividadeAtualizada.data);
+                        if (aindaHoje && !atividadeAtualizada.concluida) {
+                            exibirNotificacaoNativa('⏰ Lembrete contínuo', `Ainda pendente: ${atividadeAtualizada.texto} (${atividadeAtualizada.hora})`);
+                            showToast(`🔄 Recordatório: ${atividadeAtualizada.texto}`, 'lembrete');
+                        } else {
+                            clearInterval(intervaloRef);
+                        }
+                        repeticoesFeitas++;
+                    }, 10 * 60 * 1000); // 10 minutos
+                    
+                    // limitar limpeza do set após alguns segundos para evitar remover duplicatas no mesmo minuto? mas manter set de 1min
+                    setTimeout(() => {
+                        ultimosLembretesIds.delete(chaveUnica);
+                    }, 65000);
+                }
+            }
+        });
+    }
+
+    // Adicionar nova atividade com validação aprimorada
+    function adicionarAtividade() {
+        const texto = document.getElementById('atividade').value.trim();
+        const hora = document.getElementById('hora').value;
+        const data = document.getElementById('data').value;
+        
+        if (!texto) {
+            showToast('✏️ Informe a descrição da atividade', 'info');
+            return;
+        }
+        if (!hora) {
+            showToast('⏰ Defina um horário válido', 'info');
+            return;
+        }
+        if (!data) {
+            showToast('📅 Selecione uma data base (recorrência mensal)', 'info');
+            return;
+        }
+        
+        // valida se a data é real e formata
+        const dataObj = new Date(data + 'T12:00:00');
+        if (isNaN(dataObj.getTime())) {
+            showToast('Data inválida', 'info');
+            return;
+        }
+        
+        atividades.push({
+            id: Date.now(),
+            texto: texto,
+            hora: hora,
+            data: data,
+            concluida: false,
+            createdAt: new Date().toISOString()
+        });
+        salvarStorage();
+        renderizarAtividades();
+        // limpar campos exceto manter data/hora? limpar todos
+        document.getElementById('atividade').value = '';
+        document.getElementById('hora').value = '';
+        document.getElementById('data').value = '';
+        showToast('✅ Atividade registrada com sucesso', 'sucesso');
+    }
+    
+    // Excluir atividade com confirmação sutil
+    function excluirAtividade(id) {
+        const atividadeEncontrada = atividades.find(a => a.id === id);
+        if (atividadeEncontrada && !atividadeEncontrada.concluida) {
+            if (confirm(`Excluir "${atividadeEncontrada.texto}" permanentemente?`)) {
+                atividades = atividades.filter(a => a.id !== id);
+                salvarStorage();
+                renderizarAtividades();
+                showToast('🗑️ Atividade removida', 'sucesso');
+            }
+        } else {
+            atividades = atividades.filter(a => a.id !== id);
+            salvarStorage();
+            renderizarAtividades();
+            showToast('🗑️ Atividade excluída', 'sucesso');
+        }
+    }
+    
+    // Alternar status concluído / pendente
+    function concluirAtividade(id) {
+        const index = atividades.findIndex(a => a.id === id);
+        if (index !== -1) {
+            const novoSatus = !atividades[index].concluida;
+            atividades[index].concluida = novoSatus;
+            salvarStorage();
+            renderizarAtividades();
+            if (novoSatus) {
+                showToast(`🏆 "${atividades[index].texto}" finalizada!`, 'sucesso');
+                // Se foi concluída, encerrar possíveis lembretes contínuos ativos (não precisa ação extra)
+            } else {
+                showToast(`🔄 "${atividades[index].texto}" reativada`, 'info');
+            }
+        }
+    }
+    
+    // Formatar data para exibição amigável
+    function formatarDataBR(dataISO) {
+        if (!dataISO) return '—';
+        const d = new Date(dataISO + 'T12:00:00');
+        return d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    }
+    
+    // Renderizar lista de atividades com layout corporativo
+    function renderizarAtividades() {
+        const container = document.getElementById('lista');
+        if (!container) return;
+        
+        if (atividades.length === 0) {
+            container.innerHTML = `<div class="empty-message">📭 Nenhuma atividade registrada. <br> Adicione compromissos e tarefas recorrentes mensalmente.</div>`;
+            return;
+        }
+        
+        // Ordenar por data/hora (mais próximo primeiro)
+        const atividadesOrdenadas = [...atividades].sort((a,b) => {
+            if (a.data === b.data) return (a.hora || '00:00').localeCompare(b.hora || '00:00');
+            return (a.data || '').localeCompare(b.data || '');
+        });
+        
+        container.innerHTML = '';
+        atividadesOrdenadas.forEach(atv => {
+            const div = document.createElement('div');
+            div.className = `atividade ${atv.concluida ? 'concluida' : ''}`;
+            
+            // Verifica se hoje é o dia base (para destacar)
+            const isHoje = atividadeValeHoje(atv.data);
+            const indicadorHoje = isHoje ? ' 🔹 Hoje (recorrente)' : '';
+            
+            div.innerHTML = `
+                <div class="atividade-info">
+                    <h3>
+                        ${escapeHtml(atv.texto)}
+                        <span class="badge-hora">${atv.hora}</span>
+                        ${!atv.concluida && isHoje ? '<span style="background:#d9eefb; font-size:0.7rem; padding:2px 10px; border-radius:30px;">📢 Pendente hoje</span>' : ''}
+                    </h3>
+                    <div class="meta-info">
+                        <span>📅 Data base: ${formatarDataBR(atv.data)}</span>
+                        <span class="recorrente">🔄 Recorrência mensal (todo dia ${new Date(atv.data + 'T12:00:00').getDate()})</span>
+                        ${indicadorHoje ? `<span style="color:#0f5e6e;">⭐ Válida para hoje</span>` : ''}
+                    </div>
+                </div>
+                <div class="acoes">
+                    <button class="btn-concluir" onclick="concluirAtividade(${atv.id})">
+                        ${atv.concluida ? '↺ Reabrir' : '✓ Concluir'}
+                    </button>
+                    <button class="btn-excluir" onclick="excluirAtividade(${atv.id})">
+                        🗑 Excluir
+                    </button>
+                </div>
+            `;
+            container.appendChild(div);
+        });
+    }
+    
+    // Função simples para evitar XSS
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c;
+        });
+    }
+    
+    // Inicialização, permissão de notificação e verificação de lembretes periódica + intervalo para mostrar mudanças ativas
+    function inicializar() {
+        renderizarAtividades();
+        // Pedir permissão de notificação com estilo amigável (apenas uma vez)
+        if (Notification.permission === 'default') {
+            // Pequeno atraso para não incomodar imediatamente
+            setTimeout(() => {
+                Notification.requestPermission().then(perm => {
+                    if (perm === 'granted') showToast('🔔 Notificações ativadas', 'sucesso');
+                });
+            }, 800);
+        } else if (Notification.permission === 'granted') {
+            console.log('Notificações permitidas');
+        }
+        
+        // verificação a cada 30 segundos (precisão para lembretes)
+        setInterval(() => {
+            verificarLembretes();
+        }, 30000);
+        
+        // rodar verificação imediata ao carregar para ver se falta algum lembrete do minuto corrente
+        setTimeout(() => {
+            verificarLembretes();
+        }, 2000);
+        
+        // também ao mudar a visibilidade da página garantir sincronia
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) verificarLembretes();
+        });
+    }
+    
+    // EXPOR GLOBAL para os botões onclick
+    window.adicionarAtividade = adicionarAtividade;
+    window.excluirAtividade = excluirAtividade;
+    window.concluirAtividade = concluirAtividade;
+    
+    // Inicializar tudo
+    inicializar();
+</script>
+</body>
+</html>
